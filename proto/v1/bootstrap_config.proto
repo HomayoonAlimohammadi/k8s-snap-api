@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "google/protobuf/struct.proto";
+import "cluster_config.proto";
+import "datastore.proto";
+
+// BootstrapConfig holds the bootstrap configuration for the cluster
+message BootstrapConfig {
+  optional string cluster_name = 1;
+  optional string pod_cidr = 2;
+  optional string service_cidr = 3;
+  optional bool disable_rbac = 4;
+  optional bool disable_system_tuning = 5;
+  optional int32 secure_port = 6;
+  optional int32 k8s_dqlite_port = 7;
+  optional string datastore_type = 8;
+  optional string datastore_servers = 9;
+  optional string datastore_ca_cert = 10;
+  optional string datastore_client_cert = 11;
+  optional string datastore_client_key = 12;
+  optional int32 etcd_port = 13;
+  optional int32 etcd_peer_port = 14;
+  optional string etcd_ca_cert = 15;
+  optional string etcd_ca_key = 16;
+  optional string etcd_server_cert = 17;
+  optional string etcd_server_key = 18;
+  optional string etcd_peer_cert = 19;
+  optional string etcd_peer_key = 20;
+  optional string admin_client_cert = 21;
+  optional string admin_client_key = 22;
+  optional string cloud_provider = 23;
+  optional string control_plane_taints = 24;
+  optional string pod_security_standards = 25;
+  map<string, string> extra_sans = 26;
+  map<string, string> extra_node_kube_apiserver_args = 27;
+  map<string, string> extra_node_kube_controller_manager_args = 28;
+  map<string, string> extra_node_kube_scheduler_args = 29;
+  map<string, string> extra_node_kube_proxy_args = 30;
+  map<string, string> extra_node_kubelet_args = 31;
+  map<string, string> extra_node_containerd_args = 32;
+  map<string, string> extra_node_k8s_dqlite_args = 33;
+  map<string, string> extra_node_etcd_args = 34;
+  google.protobuf.Struct extra_node_containerd_config = 35;
+  optional string containerd_base_dir = 36;
+  optional string containerd_socket = 37;
+  UserFacingClusterConfig cluster_config = 38;
+  UserFacingDatastoreConfig datastore_config = 39;
+}

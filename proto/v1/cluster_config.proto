@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+import "datastore.proto";
+
+// Set Cluster Config RPC
+message SetClusterConfigRequest {
+  UserFacingClusterConfig config = 1;
+  UserFacingDatastoreConfig datastore = 2;
+}
+
+message SetClusterConfigResponse {}
+
+
+// DNS configuration
+message DNSConfig {
+  optional bool enabled = 1;
+  optional string cluster_domain = 2;
+  optional string service_ip = 3;
+  repeated string upstream_nameservers = 4;
+}
+
+// Network configuration
+message NetworkConfig {
+  optional bool enabled = 1;
+}
+
+// LoadBalancer configuration
+message LoadBalancerConfig {
+  optional bool enabled = 1;
+  repeated string cidrs = 2;
+  optional bool l2_mode = 3;
+  repeated string l2_interfaces = 4;
+  optional bool bgp_mode = 5;
+  optional int32 bgp_local_asn = 6;
+  optional string bgp_peer_address = 7;
+  optional int32 bgp_peer_port = 8;
+  optional int32 bgp_peer_asn = 9;
+}
+
+// Ingress configuration
+message IngressConfig {
+  optional bool enabled = 1;
+  optional string default_tls_secret = 2;
+  optional bool enable_proxy_protocol = 3;
+}
+
+// Gateway configuration
+message GatewayConfig {
+  optional bool enabled = 1;
+}
+
+// MetricsServer configuration
+message MetricsServerConfig {
+  optional bool enabled = 1;
+}
+
+// LocalStorage configuration
+message LocalStorageConfig {
+  optional bool enabled = 1;
+  optional string local_path = 2;
+  optional string reclaim_policy = 3;
+  optional bool default = 4;
+}
+
+// UserFacingClusterConfig represents the cluster configuration exposed to users
+message UserFacingClusterConfig {
+  DNSConfig dns = 1;
+  NetworkConfig network = 2;
+  LoadBalancerConfig load_balancer = 3;
+  IngressConfig ingress = 4;
+  GatewayConfig gateway = 5;
+  MetricsServerConfig metrics_server = 6;
+  LocalStorageConfig local_storage = 7;
+}

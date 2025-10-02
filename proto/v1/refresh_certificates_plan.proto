@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// Refresh Certificates Plan RPC
+message RefreshCertificatesPlanRequest {
+  repeated string certificate_requests = 1;
+}
+
+message RefreshCertificatesPlanResponse {
+  repeated RefreshCertificatesPlan plan = 1;
+}
+
+message RefreshCertificatesPlan {
+  string name = 1;
+  string action = 2;
+  string reason = 3;
+  bool needs_approval = 4;
+}

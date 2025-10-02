@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "refresh_certificates_run.proto";
+
+message ClusterAPICertificatesRunRequest {
+  RefreshCertificatesRunRequest request = 1;
+}
+
+message ClusterAPICertificatesRunResponse {
+  RefreshCertificatesRunResponse response = 1;
+}

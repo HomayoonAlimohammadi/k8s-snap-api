@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// Generate Kubernetes Auth Token RPC
+message GenerateKubernetesAuthTokenRequest {
+  string username = 1;
+  repeated string groups = 2;
+}
+
+message GenerateKubernetesAuthTokenResponse {
+  string token = 1;
+}

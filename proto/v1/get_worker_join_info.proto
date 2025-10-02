@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// Get Worker Join Info RPC
+message GetWorkerJoinInfoRequest {
+  string address = 1;
+}
+
+message GetWorkerJoinInfoResponse {
+  string ca_cert = 1;
+  string client_ca_cert = 2;
+  repeated string api_servers = 3;
+  string kubelet_client_cert = 4;
+  string kubelet_client_key = 5;
+  string kube_proxy_client_cert = 6;
+  string kube_proxy_client_key = 7;
+  string pod_cidr = 8;
+  string service_cidr = 9;
+  string cluster_dns = 10;
+  string cluster_domain = 11;
+  string cloud_provider = 12;
+}

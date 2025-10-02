@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "google/protobuf/duration.proto";
+
+// Remove Node RPC
+message RemoveNodeRequest {
+  string name = 1;
+  bool force = 2;
+  google.protobuf.Duration timeout = 3;
+}
+
+message RemoveNodeResponse {}

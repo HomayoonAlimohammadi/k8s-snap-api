@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// DatastoreRole represents the role of a node in the datastore
+enum DatastoreRole {
+  DATASTORE_ROLE_UNKNOWN = 0;
+  DATASTORE_ROLE_VOTER = 1;
+  DATASTORE_ROLE_STAND_BY = 2;
+  DATASTORE_ROLE_SPARE = 3;
+  DATASTORE_ROLE_PENDING = 4;
+}

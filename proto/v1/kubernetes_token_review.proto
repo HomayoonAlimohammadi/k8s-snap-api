@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// TokenReviewSpec for Kubernetes token review
+message TokenReviewSpec {
+  repeated string audiences = 1;
+  string token = 2;
+}
+
+// StringList for handling repeated strings in maps
+message StringList {
+  repeated string values = 1;
+}
+
+// TokenReviewStatusUserInfo for Kubernetes token review
+message TokenReviewStatusUserInfo {
+  map<string, StringList> extra = 1;
+  repeated string groups = 2;
+  string username = 3;
+  string uid = 4;
+}
+
+// TokenReviewStatus for Kubernetes token review
+message TokenReviewStatus {
+  repeated string audiences = 1;
+  bool authenticated = 2;
+  string error = 3;
+  TokenReviewStatusUserInfo user = 4;
+}
+
+// TokenReview for Kubernetes token review
+message TokenReview {
+  string api_version = 1;
+  string kind = 2;
+  TokenReviewSpec spec = 3;
+  TokenReviewStatus status = 4;
+}

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// ClusterRole represents the role of a node in the cluster
+enum ClusterRole {
+  CLUSTER_ROLE_UNKNOWN = 0;
+  CLUSTER_ROLE_CONTROL_PLANE = 1;
+  CLUSTER_ROLE_WORKER = 2;
+}

@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// Certificate Expiry RPC
+message CertificatesExpiryRequest {}
+
+message CertificatesExpiryResponse {
+  string expiry_date = 1;
+}
