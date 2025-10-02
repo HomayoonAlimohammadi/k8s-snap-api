@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "node_status.proto";
+import "cluster_config.proto";
+import "datastore.proto";
+import "feature_status.proto";
+
+// Cluster Status RPC
+message ClusterStatusRequest {}
+
+// ClusterStatus holds information about the cluster
+message ClusterStatus {
+  bool ready = 1;
+  repeated NodeStatus members = 2;
+  UserFacingClusterConfig config = 3;
+  Datastore datastore = 4;
+  FeatureStatus dns = 5;
+  FeatureStatus network = 6;
+  FeatureStatus load_balancer = 7;
+  FeatureStatus ingress = 8;
+  FeatureStatus gateway = 9;
+  FeatureStatus metrics_server = 10;
+  FeatureStatus local_storage = 11;
+}
+
+message ClusterStatusResponse {
+  ClusterStatus status = 1;
+}

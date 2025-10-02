@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "cluster_role.proto";
+import "datastore_role.proto";
+
+// NodeStatus holds information about a node in the k8s cluster
+message NodeStatus {
+  // Name is the name for this cluster member that was when joining the cluster
+  string name = 1;
+  // Address is the IP address of the node
+  string address = 2;
+  // ClusterRole is the role that the node has within the k8s cluster
+  ClusterRole cluster_role = 3;
+  // DatastoreRole is the role that the node has within the datastore cluster
+  DatastoreRole datastore_role = 4;
+}
+
+// Node Status RPC
+message NodeStatusRequest {}
+
+message NodeStatusResponse {
+  NodeStatus status = 1;
+  repeated string taints = 2;
+}

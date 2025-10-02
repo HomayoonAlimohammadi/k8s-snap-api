@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "google/protobuf/struct.proto";
+
+// WorkerNodeJoinConfig holds the configuration for joining a worker node
+message WorkerNodeJoinConfig {
+  map<string, string> extra_node_kube_proxy_args = 1;
+  map<string, string> extra_node_kubelet_args = 2;
+  map<string, string> extra_node_containerd_args = 3;
+  google.protobuf.Struct extra_node_containerd_config = 4;
+  optional string containerd_base_dir = 5;
+}

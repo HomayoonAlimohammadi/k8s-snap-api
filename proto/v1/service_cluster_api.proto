@@ -1,0 +1,24 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "clusterapi_get_join_token.proto";
+import "clusterapi_remove_node.proto";
+import "clusterapi_set_auth_token.proto";
+import "clusterapi_certificates_approve.proto";
+import "clusterapi_certificates_plan.proto";
+import "clusterapi_certificates_run.proto";
+import "certificate_expiry.proto";
+
+// ClusterAPI service definition (subset of main API for CAPI integration)
+service ClusterAPI {
+  rpc GetJoinToken(ClusterAPIGetJoinTokenRequest) returns (ClusterAPIGetJoinTokenResponse);
+  rpc RemoveNode(ClusterAPIRemoveNodeRequest) returns (ClusterAPIRemoveNodeResponse);
+  rpc SetAuthToken(ClusterAPISetAuthTokenRequest) returns (ClusterAPISetAuthTokenResponse);
+  rpc ApproveWorkerCSR(ClusterAPIApproveWorkerCSRRequest) returns (ClusterAPIApproveWorkerCSRResponse);
+  rpc RefreshCertificatesPlan(ClusterAPICertificatesPlanRequest) returns (ClusterAPICertificatesPlanResponse);
+  rpc RefreshCertificatesRun(ClusterAPICertificatesRunRequest) returns (ClusterAPICertificatesRunResponse);
+  rpc GetCertificatesExpiry(CertificatesExpiryRequest) returns (CertificatesExpiryResponse);
+}

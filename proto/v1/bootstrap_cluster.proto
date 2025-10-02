@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "google/protobuf/duration.proto";
+import "bootstrap_config.proto";
+import "node_status.proto";
+
+// Bootstrap Cluster RPC
+message BootstrapClusterRequest {
+  string name = 1;
+  string address = 2;
+  BootstrapConfig config = 3;
+  google.protobuf.Duration timeout = 4;
+}
+
+message BootstrapClusterResponse {
+  NodeStatus node_status = 1;
+}

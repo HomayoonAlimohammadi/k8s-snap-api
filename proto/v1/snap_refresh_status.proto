@@ -1,0 +1,14 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// Snap Refresh Status RPC
+message SnapRefreshStatusRequest {}
+
+message SnapRefreshStatusResponse {
+  string status = 1;
+  optional string current_revision = 2;
+  optional string target_revision = 3;
+}

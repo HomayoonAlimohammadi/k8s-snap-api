@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// Certificate status information
+message CertificateStatus {
+  string name = 1;
+  string expires = 2;
+  string certificate_authority = 3;
+  bool externally_managed = 4;
+}
+
+// Certificate Authority status information
+message CertificateAuthorityStatus {
+  string name = 1;
+  string expires = 2;
+  bool externally_managed = 3;
+}

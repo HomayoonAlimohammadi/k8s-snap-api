@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+// Revoke Kubernetes Auth Token RPC
+message RevokeKubernetesAuthTokenRequest {
+  string token = 1;
+}
+
+message RevokeKubernetesAuthTokenResponse {}

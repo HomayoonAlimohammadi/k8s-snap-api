@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "bootstrap_cluster.proto";
+import "cluster_status.proto";
+import "join_cluster.proto";
+import "remove_node.proto";
+import "get_join_token.proto";
+import "node_status.proto";
+import "get_worker_join_info.proto";
+import "get_cluster_config.proto";
+import "cluster_config.proto";
+import "kubeconfig.proto";
+import "certificates_status.proto";
+import "certificate_expiry.proto";
+import "refresh_certificates_plan.proto";
+import "refresh_certificates_run.proto";
+import "refresh_certificates_update.proto";
+import "generate_kubernetes_auth_token.proto";
+import "revoke_kubernetes_auth_token.proto";
+import "kubernetes_token_review.proto";
+import "snap_refresh.proto";
+import "snap_refresh_status.proto";
+
+// K8sSnapAPI service definition
+service K8sSnapAPI {
+  // Cluster management
+  rpc BootstrapCluster(BootstrapClusterRequest) returns (BootstrapClusterResponse);
+  rpc GetClusterStatus(ClusterStatusRequest) returns (ClusterStatusResponse);
+  rpc JoinCluster(JoinClusterRequest) returns (JoinClusterResponse);
+  rpc RemoveNode(RemoveNodeRequest) returns (RemoveNodeResponse);
+  rpc GetJoinToken(GetJoinTokenRequest) returns (GetJoinTokenResponse);
+  
+  // Node management
+  rpc GetNodeStatus(NodeStatusRequest) returns (NodeStatusResponse);
+  rpc GetWorkerJoinInfo(GetWorkerJoinInfoRequest) returns (GetWorkerJoinInfoResponse);
+  
+  // Configuration
+  rpc GetClusterConfig(GetClusterConfigRequest) returns (GetClusterConfigResponse);
+  rpc SetClusterConfig(SetClusterConfigRequest) returns (SetClusterConfigResponse);
+  rpc GetKubeConfig(KubeConfigRequest) returns (KubeConfigResponse);
+  
+  // Certificates
+  rpc GetCertificatesStatus(CertificatesStatusRequest) returns (CertificatesStatusResponse);
+  rpc GetCertificatesExpiry(CertificatesExpiryRequest) returns (CertificatesExpiryResponse);
+  rpc RefreshCertificatesPlan(RefreshCertificatesPlanRequest) returns (RefreshCertificatesPlanResponse);
+  rpc RefreshCertificatesRun(RefreshCertificatesRunRequest) returns (RefreshCertificatesRunResponse);
+  rpc RefreshCertificatesUpdate(RefreshCertificatesUpdateRequest) returns (RefreshCertificatesUpdateResponse);
+  
+  // Authentication
+  rpc GenerateKubernetesAuthToken(GenerateKubernetesAuthTokenRequest) returns (GenerateKubernetesAuthTokenResponse);
+  rpc RevokeKubernetesAuthToken(RevokeKubernetesAuthTokenRequest) returns (RevokeKubernetesAuthTokenResponse);
+  rpc ReviewKubernetesAuthToken(TokenReview) returns (TokenReview);
+  
+  // Snap management
+  rpc SnapRefresh(SnapRefreshRequest) returns (SnapRefreshResponse);
+  rpc GetSnapRefreshStatus(SnapRefreshStatusRequest) returns (SnapRefreshStatusResponse);
+}

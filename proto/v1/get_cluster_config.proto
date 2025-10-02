@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "cluster_config.proto";
+import "datastore.proto";
+
+// Get Cluster Config RPC
+message GetClusterConfigRequest {}
+
+message GetClusterConfigResponse {
+  UserFacingClusterConfig status = 1;
+  UserFacingDatastoreConfig datastore = 2;
+  optional string pod_cidr = 3;
+  optional string service_cidr = 4;
+}

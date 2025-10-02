@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package k8s_snap_api.v1;
+
+option go_package = "github.com/canonical/k8s-snap-api/proto/v1/generated;apiv1";
+
+import "google/protobuf/duration.proto";
+
+// Get Join Token RPC
+message GetJoinTokenRequest {
+  string name = 1;
+  google.protobuf.Duration ttl = 2;
+}
+
+message GetJoinTokenResponse {
+  string encoded_token = 1;
+}
